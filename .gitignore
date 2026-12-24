@@ -35,7 +35,6 @@ next-env.d.ts
 *.pem
 
 # Local portfolio-kit documentation and private seed assets (do not publish)
-/public/resumes/*.pdf
 /portfolio-kit/
 /assets/
 /phases/
