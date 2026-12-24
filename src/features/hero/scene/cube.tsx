@@ -20,6 +20,7 @@ interface GroupedSpecs {
   graphite: ModuleSpec[];
   silver: ModuleSpec[];
   accent: ModuleSpec[];
+  offsetsByKey: Record<string, THREE.Vector3>;
 }
 
 const INTRO_DURATION_SEC = 0.8;
@@ -30,7 +31,7 @@ function classifyModule(
   i: number,
   j: number,
   k: number,
-): keyof GroupedSpecs {
+): "graphite" | "silver" | "accent" {
   if (
     (i === 1 && j === 1 && k === 1) ||
     (i === -1 && j === 1 && k === 0) ||
@@ -42,7 +43,12 @@ function classifyModule(
 }
 
 function buildModuleSpecs(): GroupedSpecs {
-  const groups: GroupedSpecs = { graphite: [], silver: [], accent: [] };
+  const groups: GroupedSpecs = {
+    graphite: [],
+    silver: [],
+    accent: [],
+    offsetsByKey: {},
+  };
   let index = 0;
 
   for (let i = -1; i <= 1; i += 1) {
@@ -53,9 +59,10 @@ function buildModuleSpecs(): GroupedSpecs {
         }
         const target = new THREE.Vector3(i, j, k);
         const dir = target.clone().normalize();
-        const magnitude = 0.3 + ((index % 4) * 0.1);
+        const magnitude = 0.3 + (index % 4) * 0.1;
         const offset = dir.multiplyScalar(magnitude);
         groups[classifyModule(i, j, k)].push({ target, offset });
+        groups.offsetsByKey[`${i},${j},${k}`] = offset;
         index += 1;
       }
     }
@@ -86,6 +93,24 @@ function applyGroupMatrices(
   mesh.instanceMatrix.needsUpdate = true;
 }
 
+function applyBadgeOffsets(
+  badgeRefs: Record<string, THREE.Mesh | null>,
+  eased: number,
+): void {
+  for (const spec of FRAMEWORK_BADGES) {
+    const mesh = badgeRefs[spec.id];
+    if (!mesh) continue;
+    const hostKey = `${spec.host[0]},${spec.host[1]},${spec.host[2]}`;
+    const offset = CUBE_GROUPS.offsetsByKey[hostKey];
+    const factor = 1 - eased;
+    mesh.position.set(
+      spec.position[0] + (offset ? offset.x * factor : 0),
+      spec.position[1] + (offset ? offset.y * factor : 0),
+      spec.position[2] + (offset ? offset.z * factor : 0),
+    );
+  }
+}
+
 interface ArchitectureCubeProps {
   theme: SceneTheme;
   isActive: boolean;
@@ -107,6 +132,7 @@ export function ArchitectureCube({
   const graphiteRef = useRef<THREE.InstancedMesh>(null);
   const silverRef = useRef<THREE.InstancedMesh>(null);
   const accentRef = useRef<THREE.InstancedMesh>(null);
+  const badgeRefs = useRef<Record<string, THREE.Mesh | null>>({});
   const dummyRef = useRef(new THREE.Object3D());
 
   const firstFrameSent = useRef(false);
@@ -120,7 +146,7 @@ export function ArchitectureCube({
     [],
   );
   const monogramGeometry = useMemo(() => new THREE.PlaneGeometry(0.68, 0.68), []);
-  const badgeGeometry = useMemo(() => new THREE.PlaneGeometry(0.7, 0.7), []);
+  const badgeGeometry = useMemo(() => new THREE.PlaneGeometry(0.68, 0.68), []);
   const materials = useMemo(() => createCubeMaterials(theme), [theme]);
 
   useEffect(() => {
@@ -137,11 +163,20 @@ export function ArchitectureCube({
     };
   }, [materials]);
 
+  // Repaint on theme/material change under frameloop="demand"
   useEffect(() => {
+    invalidate();
+  }, [materials, invalidate]);
+
+  // Sync instance matrices using current intro progress (never reset to 0 after intro)
+  useEffect(() => {
+    const t = Math.min(1, introElapsed.current / INTRO_DURATION_SEC);
+    const eased = 1 - Math.pow(1 - t, 3);
     const dummy = dummyRef.current;
-    applyGroupMatrices(graphiteRef.current, CUBE_GROUPS.graphite, 0, dummy);
-    applyGroupMatrices(silverRef.current, CUBE_GROUPS.silver, 0, dummy);
-    applyGroupMatrices(accentRef.current, CUBE_GROUPS.accent, 0, dummy);
+    applyGroupMatrices(graphiteRef.current, CUBE_GROUPS.graphite, eased, dummy);
+    applyGroupMatrices(silverRef.current, CUBE_GROUPS.silver, eased, dummy);
+    applyGroupMatrices(accentRef.current, CUBE_GROUPS.accent, eased, dummy);
+    applyBadgeOffsets(badgeRefs.current, eased);
     if (isActive) {
       invalidate();
     }
@@ -235,6 +270,7 @@ export function ArchitectureCube({
       applyGroupMatrices(graphiteRef.current, CUBE_GROUPS.graphite, eased, dummy);
       applyGroupMatrices(silverRef.current, CUBE_GROUPS.silver, eased, dummy);
       applyGroupMatrices(accentRef.current, CUBE_GROUPS.accent, eased, dummy);
+      applyBadgeOffsets(badgeRefs.current, eased);
       needsMore = introElapsed.current < INTRO_DURATION_SEC;
     }
 
@@ -266,11 +302,14 @@ export function ArchitectureCube({
       <mesh
         geometry={monogramGeometry}
         material={materials.monogram}
-        position={[0, 0, 0.96]}
+        position={[0, 0, 0.46]}
       />
       {FRAMEWORK_BADGES.map((badge) => (
         <mesh
           key={badge.id}
+          ref={(el) => {
+            badgeRefs.current[badge.id] = el;
+          }}
           geometry={badgeGeometry}
           material={materials.badges[badge.id]}
           position={badge.position}
@@ -279,15 +318,18 @@ export function ArchitectureCube({
       ))}
       <instancedMesh
         ref={graphiteRef}
-        args={[boxGeometry, materials.graphite, CUBE_GROUPS.graphite.length]}
+        args={[boxGeometry, undefined, CUBE_GROUPS.graphite.length]}
+        material={materials.graphite}
       />
       <instancedMesh
         ref={silverRef}
-        args={[boxGeometry, materials.silver, CUBE_GROUPS.silver.length]}
+        args={[boxGeometry, undefined, CUBE_GROUPS.silver.length]}
+        material={materials.silver}
       />
       <instancedMesh
         ref={accentRef}
-        args={[boxGeometry, materials.accent, CUBE_GROUPS.accent.length]}
+        args={[boxGeometry, undefined, CUBE_GROUPS.accent.length]}
+        material={materials.accent}
       />
     </group>
   );

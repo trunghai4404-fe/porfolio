@@ -5,6 +5,7 @@ export type SceneTheme = "dark" | "light";
 export interface FrameworkBadgeSpec {
   id: string;
   label: string;
+  host: [number, number, number];
   position: [number, number, number];
   rotation: [number, number, number];
   accent?: boolean;
@@ -15,120 +16,138 @@ export const FRAMEWORK_BADGES: readonly FrameworkBadgeSpec[] = [
   {
     id: "nextjs",
     label: "Next.js",
-    position: [1, 1, 1.45],
+    host: [1, 1, 1],
+    position: [1, 1, 1.455],
     rotation: [0, 0, 0],
     accent: true,
   },
   {
     id: "react",
     label: "React",
-    position: [-1, 0, 1.45],
+    host: [-1, 0, 1],
+    position: [-1, 0, 1.455],
     rotation: [0, 0, 0],
   },
   {
     id: "ts",
     label: "TS",
-    position: [0, -1, 1.45],
+    host: [0, -1, 1],
+    position: [0, -1, 1.455],
     rotation: [0, 0, 0],
     accent: true,
   },
   {
     id: "tailwind",
     label: "Tailwind",
-    position: [-1, 1, 1.45],
+    host: [-1, 1, 1],
+    position: [-1, 1, 1.455],
     rotation: [0, 0, 0],
   },
   // Right (+X)
   {
     id: "tanstack",
     label: "TanStack",
-    position: [1.45, 1, 0],
+    host: [1, 1, 0],
+    position: [1.455, 1, 0],
     rotation: [0, Math.PI / 2, 0],
   },
   {
     id: "zod",
     label: "Zod",
-    position: [1.45, 0, 1],
+    host: [1, 0, 1],
+    position: [1.455, 0, 1],
     rotation: [0, Math.PI / 2, 0],
     accent: true,
   },
   {
     id: "radix",
     label: "Radix UI",
-    position: [1.45, -1, -1],
+    host: [1, -1, -1],
+    position: [1.455, -1, -1],
     rotation: [0, Math.PI / 2, 0],
   },
   // Left (-X)
   {
     id: "dotnet",
     label: ".NET",
-    position: [-1.45, 1, -1],
+    host: [-1, 1, -1],
+    position: [-1.455, 1, -1],
     rotation: [0, -Math.PI / 2, 0],
     accent: true,
   },
   {
     id: "postgres",
     label: "Postgres",
-    position: [-1.45, 0, 0],
+    host: [-1, 0, 0],
+    position: [-1.455, 0, 0],
     rotation: [0, -Math.PI / 2, 0],
   },
   {
     id: "mqtt",
     label: "MQTT",
-    position: [-1.45, -1, 1],
+    host: [-1, -1, 1],
+    position: [-1.455, -1, 1],
     rotation: [0, -Math.PI / 2, 0],
   },
   // Top (+Y)
   {
     id: "redux",
     label: "Redux",
-    position: [-1, 1.45, 0],
+    host: [-1, 1, 0],
+    position: [-1, 1.455, 0],
     rotation: [-Math.PI / 2, 0, 0],
   },
   {
     id: "signalr",
     label: "SignalR",
-    position: [0, 1.45, -1],
+    host: [0, 1, -1],
+    position: [0, 1.455, -1],
     rotation: [-Math.PI / 2, 0, 0],
     accent: true,
   },
   {
     id: "antd",
     label: "AntD",
-    position: [1, 1.45, 1],
+    host: [1, 1, 1],
+    position: [1, 1.455, 1],
     rotation: [-Math.PI / 2, 0, 0],
   },
   // Back (-Z)
   {
     id: "expo",
     label: "Expo",
-    position: [1, 0, -1.45],
+    host: [1, 0, -1],
+    position: [1, 0, -1.455],
     rotation: [0, Math.PI, 0],
   },
   {
     id: "rn",
     label: "RN",
-    position: [0, 1, -1.45],
+    host: [0, 1, -1],
+    position: [0, 1, -1.455],
     rotation: [0, Math.PI, 0],
     accent: true,
   },
   {
     id: "docker",
     label: "Docker",
-    position: [-1, -1, -1.45],
+    host: [-1, -1, -1],
+    position: [-1, -1, -1.455],
     rotation: [0, Math.PI, 0],
   },
   // Bottom (-Y)
   {
     id: "gsap",
     label: "GSAP",
-    position: [0, -1.45, 0],
+    host: [0, -1, 0],
+    position: [0, -1.455, 0],
     rotation: [Math.PI / 2, 0, 0],
   },
   {
     id: "nginx",
     label: "Nginx",
-    position: [1, -1.45, -1],
+    host: [1, -1, -1],
+    position: [1, -1.455, -1],
     rotation: [Math.PI / 2, 0, 0],
     accent: true,
   },
@@ -210,7 +229,8 @@ function createBadgeTexture(
       : isDark
         ? "#F5F5F7"
         : "#111113";
-    const fontSize = label.length >= 8 ? 40 : label.length >= 6 ? 48 : label.length >= 4 ? 58 : 82;
+    const fontSize =
+      label.length >= 8 ? 40 : label.length >= 6 ? 48 : label.length >= 4 ? 58 : 82;
     ctx.font = `700 ${fontSize}px monospace`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -256,6 +276,9 @@ export function createCubeMaterials(theme: SceneTheme): CubeMaterials {
   const monogramTexture = createMonogramTexture(theme);
   const monogram = new THREE.MeshBasicMaterial({
     map: monogramTexture,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
   });
 
   const badges: Record<string, THREE.MeshBasicMaterial> = {};
@@ -264,7 +287,12 @@ export function createCubeMaterials(theme: SceneTheme): CubeMaterials {
   for (const spec of FRAMEWORK_BADGES) {
     const tex = createBadgeTexture(spec.label, theme, spec.accent);
     badgeTextures.push(tex);
-    badges[spec.id] = new THREE.MeshBasicMaterial({ map: tex });
+    badges[spec.id] = new THREE.MeshBasicMaterial({
+      map: tex,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
+    });
   }
 
   return {
