@@ -1,0 +1,214 @@
+{
+  "about": {
+    "en": "About",
+    "vi": "Giới thiệu"
+  },
+  "experience": {
+    "en": "Experience",
+    "vi": "Kinh nghiệm"
+  },
+  "projects": {
+    "en": "Projects",
+    "vi": "Dự án"
+  },
+  "skills": {
+    "en": "Skills",
+    "vi": "Kỹ năng"
+  },
+  "education": {
+    "en": "Education",
+    "vi": "Học vấn"
+  },
+  "resume": {
+    "en": "Resume",
+    "vi": "CV"
+  },
+  "contact": {
+    "en": "Contact",
+    "vi": "Liên hệ"
+  },
+  "work": {
+    "en": "Explore my work",
+    "vi": "Xem dự án"
+  },
+  "view": {
+    "en": "View resume",
+    "vi": "Xem CV"
+  },
+  "open": {
+    "en": "Read case study",
+    "vi": "Xem chi tiết"
+  },
+  "download": {
+    "en": "Download PDF",
+    "vi": "Tải PDF"
+  },
+  "copy": {
+    "en": "Copy email",
+    "vi": "Sao chép email"
+  },
+  "copied": {
+    "en": "Email copied",
+    "vi": "Đã sao chép email"
+  },
+  "fallback": {
+    "en": "Select and copy the email below",
+    "vi": "Chọn và sao chép email bên dưới"
+  },
+  "theme": {
+    "en": "Switch theme",
+    "vi": "Đổi giao diện"
+  },
+  "menu": {
+    "en": "Open navigation",
+    "vi": "Mở điều hướng"
+  },
+  "close": {
+    "en": "Close",
+    "vi": "Đóng"
+  },
+  "back": {
+    "en": "All projects",
+    "vi": "Tất cả dự án"
+  },
+  "preview": {
+    "en": "Preview",
+    "vi": "Xem trước"
+  },
+  "illustration": {
+    "en": "Illustration",
+    "vi": "Hình minh họa"
+  },
+  "skipToContent": {
+    "en": "Skip to main content",
+    "vi": "Bỏ qua đến nội dung chính"
+  },
+  "primaryNav": {
+    "en": "Primary navigation",
+    "vi": "Điều hướng chính"
+  },
+  "mobileNav": {
+    "en": "Mobile navigation",
+    "vi": "Điều hướng di động"
+  },
+  "switchToLight": {
+    "en": "Switch to light theme",
+    "vi": "Chuyển sang giao diện sáng"
+  },
+  "switchToDark": {
+    "en": "Switch to dark theme",
+    "vi": "Chuyển sang giao diện tối"
+  },
+  "languageSwitch": {
+    "en": "Language switcher",
+    "vi": "Chuyển ngôn ngữ"
+  },
+  "footerNote": {
+    "en": "Built with Next.js, TypeScript, and Tailwind CSS.",
+    "vi": "Xây dựng bằng Next.js, TypeScript và Tailwind CSS."
+  },
+  "heroCubeAlt": {
+    "en": "Isometric Architecture Cube with TH core monogram",
+    "vi": "Khối kiến trúc 3D với lõi chữ TH"
+  },
+  "enable3d": {
+    "en": "Enable 3D cube",
+    "vi": "Bật khối 3D"
+  },
+  "disable3d": {
+    "en": "Show static poster",
+    "vi": "Hiện poster tĩnh"
+  },
+  "allProjects": {
+    "en": "All case studies",
+    "vi": "Tất cả dự án"
+  },
+  "nextProject": {
+    "en": "Next case study",
+    "vi": "Dự án tiếp theo"
+  },
+  "workKind": {
+    "en": "Company work",
+    "vi": "Dự án công ty"
+  },
+  "projectKind": {
+    "en": "Personal project",
+    "vi": "Dự án cá nhân"
+  },
+  "roleLabel": {
+    "en": "Role",
+    "vi": "Vai trò"
+  },
+  "periodLabel": {
+    "en": "Period",
+    "vi": "Thời gian"
+  },
+  "stackLabel": {
+    "en": "Stack",
+    "vi": "Công nghệ"
+  },
+  "noProjects": {
+    "en": "No published case studies are available yet.",
+    "vi": "Hiện chưa có bài viết dự án nào được phát hành."
+  },
+  "backHome": {
+    "en": "Back to home",
+    "vi": "Về trang chủ"
+  },
+  "resumeTitle": {
+    "en": "Resume & CV",
+    "vi": "Hồ sơ & CV"
+  },
+  "resumeSubtitle": {
+    "en": "Select the version matching your team's focus. Both PDFs are in English.",
+    "vi": "Chọn bản CV phù hợp với vị trí tuyển dụng. Cả hai bản PDF đều bằng tiếng Anh."
+  },
+  "resumeFrontendTitle": {
+    "en": "Frontend Developer",
+    "vi": "Frontend Developer"
+  },
+  "resumeFrontendDesc": {
+    "en": "Focuses on React, Next.js, TypeScript, multi-tenant UI systems, performance, and SEO.",
+    "vi": "Tập trung vào React, Next.js, TypeScript, hệ thống giao diện đa tenant, hiệu năng và SEO."
+  },
+  "resumeFullstackTitle": {
+    "en": "Full-Stack Developer",
+    "vi": "Full-Stack Developer"
+  },
+  "resumeFullstackDesc": {
+    "en": "Covers end-to-end delivery across React Native/Expo, ASP.NET Core, PostgreSQL, MQTT, and SignalR.",
+    "vi": "Bao quát triển khai đầu-cuối từ React Native/Expo, ASP.NET Core, PostgreSQL đến MQTT và SignalR."
+  },
+  "pdfLanguage": {
+    "en": "English PDF",
+    "vi": "PDF tiếng Anh"
+  },
+  "openInNewTab": {
+    "en": "opens in a new tab",
+    "vi": "mở trong tab mới"
+  },
+  "awardsLabel": {
+    "en": "Awards & Certificates",
+    "vi": "Giải thưởng & Chứng chỉ"
+  },
+  "contactSubtitle": {
+    "en": "Open to engineering discussions and product collaborations.",
+    "vi": "Sẵn sàng trao đổi về kỹ thuật frontend và hợp tác sản phẩm."
+  },
+  "skillsFrontend": {
+    "en": "Frontend & UI",
+    "vi": "Frontend & Giao diện"
+  },
+  "skillsBackend": {
+    "en": "Backend, Data & Realtime",
+    "vi": "Backend, Dữ liệu & Thời gian thực"
+  },
+  "skillsPlatform": {
+    "en": "Mobile, Delivery & SEO",
+    "vi": "Di động, Triển khai & SEO"
+  },
+  "dragToRotate": {
+    "en": "Drag to rotate 360°",
+    "vi": "Kéo chuột để xoay 360°"
+  }
+}

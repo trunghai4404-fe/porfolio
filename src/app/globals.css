@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* Source tokens from assets/tokens.json (dark default, light user-selected) */
+:root {
+  color-scheme: dark;
+  --background: #08090B;
+  --surface: #101216;
+  --card: #15171C;
+  --foreground: #F5F5F7;
+  --muted-foreground: #A1A1AA;
+  --accent: #638BFF;
+  --on-accent: #08090B;
+  --border: #272A31;
+  --border-control: #363A44;
+  --focus: #85A5FF;
+
+  --container-max: 1280px;
+  --header-height: 68px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --section-space: clamp(72px, 10vw, 144px);
+  --radius-control: 10px;
+  --radius-preview: 18px;
+
+  --motion-fast: 180ms;
+  --motion-normal: 300ms;
+  --motion-section: 500ms;
+  --motion-hero: 800ms;
+  --motion-stagger: 60ms;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.light {
+  color-scheme: light;
+  --background: #FAFAFA;
+  --surface: #F4F4F5;
+  --card: #FFFFFF;
+  --foreground: #111113;
+  --muted-foreground: #52525B;
+  --accent: #2457E6;
+  --on-accent: #FFFFFF;
+  --border: #E4E4E7;
+  --border-control: #D4D4D8;
+  --focus: #2457E6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--border);
+  --color-control: var(--border-control);
+  --color-focus: var(--focus);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-control: var(--radius-control);
+  --radius-preview: var(--radius-preview);
+}
+
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+:lang(vi) .heading-display {
+  line-height: 1.18;
+}
+
+:lang(vi) .heading-section {
+  line-height: 1.24;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-card {
+    transition:
+      transform var(--motion-fast) var(--ease-out-expo),
+      border-color var(--motion-fast) var(--ease-out-expo);
+  }
+
+  .motion-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .motion-arrow {
+    transition: transform var(--motion-fast) var(--ease-out-expo);
+  }
+
+  .group:hover .motion-arrow {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,22 @@
+## Công việc tôi thực hiện
+
+- **Ứng dụng di động cho tài xế (Expo / React Native / TypeScript)**: Xây dựng luồng tìm trạm sạc, đặt trụ và theo dõi công suất, điện năng, chi phí sạc theo thời gian thực.
+- **Web CMS cho vận hành (React / TypeScript)**: Phát triển dashboard theo dõi trạng thái trạm sạc cập nhật trực tiếp.
+- **Backend & luồng dữ liệu (ASP.NET Core / PostgreSQL / MQTT / SignalR)**: Kết nối lệnh điều khiển và xác nhận qua MQTT với trụ ESP32 mô phỏng trên Wokwi, phát dữ liệu qua SignalR mỗi 3 giây, lấy mẫu lưu PostgreSQL mỗi 30 giây hoặc khi đổi trạng thái, và xử lý callback VNPay theo cơ chế idempotent.
+- **Kiểm thử & đóng gói (xUnit / Docker)**: Viết 16 bài test xUnit (7 test tính giá + 9 test gợi ý trạm) và đóng gói dịch vụ bằng Docker.
+
+## Bài toán
+
+Điện thoại và dashboard vận hành cần dữ liệu mới liên tục. Lưu mọi mẫu đo làm tăng số lần ghi dữ liệu.
+
+## Cách triển khai
+
+Tôi dùng MQTT để trao đổi lệnh và tín hiệu xác nhận với trụ ESP32 giả lập. Backend phát dữ liệu qua SignalR mỗi 3 giây và lưu mẫu vào PostgreSQL mỗi 30 giây hoặc khi trạng thái thay đổi.
+
+## Kết quả
+
+Tài xế xem công suất, điện năng và chi phí trực tiếp. Nhân viên vận hành theo dõi trạm trên web. Backend xử lý callback VNPay theo cơ chế idempotent để tránh ghi nhận thanh toán trùng.
+
+## Đánh đổi
+
+Dữ liệu lịch sử có độ chi tiết thấp hơn luồng trực tiếp. Phần cứng được mô phỏng trên Wokwi.

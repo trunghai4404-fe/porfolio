@@ -1,0 +1,22 @@
+## What I Built
+
+- **Driver Mobile App (Expo / React Native / TypeScript)**: Station discovery, charger reservation, and live session tracking for power, energy, and charging cost.
+- **Operator Web CMS (React / TypeScript)**: Real-time station monitoring dashboard connected to live telemetry updates.
+- **Backend & Telemetry Pipeline (ASP.NET Core / PostgreSQL / MQTT / SignalR)**: Exchanged MQTT commands and acknowledgments with simulated ESP32 chargers on Wokwi, streamed readings via SignalR every 3 seconds, sampled PostgreSQL writes every 30 seconds or on state change, and handled VNPay callbacks idempotently.
+- **Testing & Packaging (xUnit / Docker)**: Wrote 16 xUnit tests (7 for pricing, 9 for station suggestions) and containerized the services with Docker.
+
+## Challenge
+
+The phone and operator dashboard need timely readings. Storing every reading adds database writes.
+
+## Implementation
+
+I used MQTT for commands and acknowledgments with simulated ESP32 chargers. The backend streams readings through SignalR every three seconds and samples them for PostgreSQL every thirty seconds or when state changes.
+
+## Outcome
+
+Drivers see live power, energy and cost. Operators can monitor stations on the web. VNPay callbacks are processed idempotently to prevent duplicate settlement.
+
+## Trade-off
+
+Historical samples have less detail than the live stream. The hardware environment was simulated in Wokwi.

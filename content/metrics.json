@@ -1,0 +1,29 @@
+[
+  {
+    "value": ">90/100",
+    "label": {
+      "en": "PageSpeed & Technical SEO · MEBISOFT",
+      "vi": "Hiệu năng & SEO kỹ thuật · MEBISOFT"
+    },
+    "source": "Google PageSpeed Insights · JSON-LD · hreflang · Nginx",
+    "slug": "mebisoft-website"
+  },
+  {
+    "value": "Next.js · TS",
+    "label": {
+      "en": "Frontend Architecture · MEBISOFT",
+      "vi": "Kiến trúc Frontend · MEBISOFT"
+    },
+    "source": "React · TypeScript · Tailwind CSS · Radix UI · TanStack Query",
+    "slug": "multi-tenant-saas"
+  },
+  {
+    "value": ".NET · Expo",
+    "label": {
+      "en": "Full-Stack & Real-Time · Smart EV",
+      "vi": "Full-Stack & Thời gian thực · Smart EV"
+    },
+    "source": "ASP.NET Core · PostgreSQL · MQTT · SignalR · React Native",
+    "slug": "smart-ev-charging"
+  }
+]

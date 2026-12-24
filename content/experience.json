@@ -1,0 +1,13 @@
+[
+  {
+    "company": "MEBISOFT Joint Stock Company",
+    "role": "Frontend Developer",
+    "start": "2025-11",
+    "end": "2026-12",
+    "projects": [
+      "multi-tenant-saas",
+      "mebifarm-mebieco",
+      "mebisoft-website"
+    ]
+  }
+]

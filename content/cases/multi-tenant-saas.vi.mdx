@@ -1,0 +1,22 @@
+## Công việc tôi thực hiện
+
+- **Điều hướng & kiểm tra route theo tenant (Next.js / React / TypeScript)**: Xây dựng liên kết, hook điều hướng và kiểm tra route theo workspace để người vận hành không bị lệch tenant khi chuyển trang.
+- **Bảng dữ liệu đồng bộ URL (TanStack Query)**: Đồng bộ bộ lọc và phân trang lên tham số URL, giúp người dùng quay lại hoặc chia sẻ đúng trạng thái danh sách đã lọc.
+- **Biểu mẫu dùng chung theo kiểu dữ liệu (React Hook Form / Zod / Radix UI / Tailwind CSS)**: Tái sử dụng các trường nhập và schema kiểm chứng giữa màn hình tạo mới và chỉnh sửa.
+- **Giao diện phân quyền RBAC**: Xây dựng màn hình gán quyền theo chính sách (policy) kèm ghi đè quyền cho từng thành viên.
+
+## Bài toán
+
+Người vận hành cần giữ đúng workspace khi chuyển trang hoặc quay lại danh sách đã lọc.
+
+## Cách triển khai
+
+Tôi xây dựng liên kết và hook điều hướng theo tenant, bổ sung kiểm tra route và đồng bộ trạng thái bảng với URL. Các trường nhập có kiểu dữ liệu dùng chung quy tắc kiểm tra cho cả tạo và sửa.
+
+## Kết quả
+
+Người dùng có thể trở lại đúng danh sách đã lọc. Quản trị viên có thể cấp quyền theo chính sách và điều chỉnh cho từng thành viên.
+
+## Đánh đổi
+
+Ẩn hiện menu giúp người dùng điều hướng. API vẫn cần kiểm tra quyền độc lập.

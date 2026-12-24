@@ -1,0 +1,104 @@
+[
+  {
+    "slug": "smart-ev-charging",
+    "title": "Smart EV Charging Ecosystem",
+    "kind": "project",
+    "role": "Full-Stack Developer",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Expo",
+      "React Native",
+      "ASP.NET Core",
+      "PostgreSQL",
+      "MQTT",
+      "SignalR",
+      "Docker"
+    ],
+    "summary": {
+      "en": "Drivers can find stations, reserve chargers and follow charging costs from their phones.",
+      "vi": "Tài xế có thể tìm trạm, đặt trụ và theo dõi chi phí sạc trên điện thoại."
+    },
+    "published": true,
+    "featured": true,
+    "order": 1,
+    "cover": null,
+    "demo": null,
+    "repository": null,
+    "start": "2026-03",
+    "end": "2026-06"
+  },
+  {
+    "slug": "multi-tenant-saas",
+    "title": "Multi-Tenant B2B SaaS Portal",
+    "kind": "work",
+    "role": "Frontend Developer",
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Radix UI",
+      "Tailwind CSS",
+      "TanStack Query",
+      "React Hook Form",
+      "Zod"
+    ],
+    "summary": {
+      "en": "A shared frontend for tenant administration and permission management.",
+      "vi": "Giao diện quản trị tenant và phân quyền dùng chung cho nhiều phân hệ."
+    },
+    "published": true,
+    "featured": true,
+    "order": 2,
+    "cover": null,
+    "demo": null,
+    "repository": null
+  },
+  {
+    "slug": "mebifarm-mebieco",
+    "title": "MebiFarm & Mebieco",
+    "kind": "work",
+    "role": "Frontend Developer",
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Redux Toolkit",
+      "TanStack Query",
+      "Ant Design"
+    ],
+    "summary": {
+      "en": "Responsive storefronts and administration screens for e-commerce teams.",
+      "vi": "Website bán hàng đa thiết bị và màn hình quản trị thương mại điện tử."
+    },
+    "published": true,
+    "featured": true,
+    "order": 3,
+    "cover": null,
+    "demo": null,
+    "repository": null
+  },
+  {
+    "slug": "mebisoft-website",
+    "title": "MEBISOFT Corporate Website",
+    "kind": "work",
+    "role": "Frontend Developer",
+    "tech": [
+      "HTML5",
+      "SCSS",
+      "JavaScript",
+      "GSAP",
+      "Nginx"
+    ],
+    "summary": {
+      "en": "A bilingual corporate website with scroll animations and technical SEO.",
+      "vi": "Website doanh nghiệp song ngữ với hiệu ứng cuộn và SEO kỹ thuật."
+    },
+    "published": true,
+    "featured": true,
+    "order": 4,
+    "cover": null,
+    "demo": null,
+    "repository": null
+  }
+]

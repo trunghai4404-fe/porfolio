@@ -1,0 +1,22 @@
+## What I Built
+
+- **Tenant-Aware Routing & Guards (Next.js / React / TypeScript)**: Built tenant-scoped links, navigation hooks, and route checks so operators remain in the right workspace across transitions.
+- **URL-Synchronized Data Tables (TanStack Query)**: Synchronized table filters and pagination state with URL search parameters so users can share or return to the exact filtered view.
+- **Reusable Typed Form Fields (React Hook Form / Zod / Radix UI / Tailwind CSS)**: Created shared form primitives and validation schemas reused across create and edit workflows.
+- **Policy-Based RBAC Interface**: Implemented permission assignment screens supporting role policies and individual member overrides.
+
+## Challenge
+
+Operators need to stay in the correct workspace when following links or returning to a filtered list.
+
+## Implementation
+
+I built tenant-aware links and navigation hooks, added route checks and synchronized table state with URL parameters. Shared typed fields reuse validation across create and edit forms.
+
+## Outcome
+
+Users can return to the same filtered view. Administrators can assign permissions by policy and override them for individual members.
+
+## Trade-off
+
+Menu visibility improves navigation. The API must independently enforce access rules.

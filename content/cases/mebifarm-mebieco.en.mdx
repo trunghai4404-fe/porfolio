@@ -1,0 +1,21 @@
+## What I Built
+
+- **Server-Rendered Product Pages (Next.js / Semantic HTML)**: Rendered product descriptions on the server so search crawlers and browsers receive indexable content in the initial HTML.
+- **Paginated Catalog Caching (TanStack Query)**: Cached paginated REST API responses on the client to make back-and-forth catalog browsing responsive.
+- **Responsive Storefronts & Admin Screens (React / TypeScript / Redux Toolkit / Ant Design)**: Built responsive storefront views and internal management screens for orders, inventory stock, and customer records.
+
+## Challenge
+
+Product pages need indexable descriptions and responsive navigation through paginated catalogs.
+
+## Implementation
+
+I rendered product content on the server with Next.js and semantic HTML. TanStack Query cached paginated REST responses.
+
+## Outcome
+
+The initial HTML includes product descriptions. Returning to a recent page can reuse its cached results. Staff can manage orders, stock and customer records.
+
+## Trade-off
+
+Cached catalog data needs a freshness policy when products change.

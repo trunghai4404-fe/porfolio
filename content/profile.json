@@ -1,0 +1,46 @@
+{
+  "name": "Lê Hồng Trung Hải",
+  "brand": "TrungHai.",
+  "monogram": "TH",
+  "role": "Software Engineer",
+  "location": {
+    "en": "Ho Chi Minh City, Vietnam",
+    "vi": "TP. Hồ Chí Minh, Việt Nam"
+  },
+  "email": "trunghai4404@gmail.com",
+  "github": "https://github.com/trunghai4404-fe",
+  "linkedin": "https://www.linkedin.com/in/le-hong-trung-hai/",
+  "previousPortfolio": "https://trunghai4404-fe.github.io/",
+  "available": null,
+  "hero": {
+    "en": "I engineer reliable web products—from multi-tenant B2B workspaces to real-time EV charging dashboards—built for clarity, speed, and scale.",
+    "vi": "Tôi xây dựng các sản phẩm web bền vững—từ không gian làm việc B2B đa tenant đến dashboard trạm sạc thời gian thực—ưu tiên sự rõ ràng, tốc độ và khả năng mở rộng."
+  },
+  "about": {
+    "en": "My focus is frontend engineering with React, Next.js and TypeScript. At MEBISOFT I worked on reusable forms, permissions and product discovery. With Smart EV, I connected a mobile app and a web dashboard to a .NET backend.",
+    "vi": "Tôi tập trung vào frontend với React, Next.js và TypeScript. Tại MEBISOFT, tôi xây dựng biểu mẫu dùng chung, giao diện phân quyền và trang tra cứu sản phẩm. Với Smart EV, tôi kết nối ứng dụng di động và dashboard web với backend .NET."
+  },
+  "resumes": {
+    "frontend": "LeHongTrungHai-FrontendDeveloper.pdf",
+    "fullstack": "LeHongTrungHai-Full-StackDeveloper.pdf"
+  },
+  "education": {
+    "school": "Ho Chi Minh City University of Technology (HUTECH)",
+    "period": "2022–2026",
+    "field": {
+      "en": "Information Technology",
+      "vi": "Công nghệ thông tin"
+    },
+    "gpa": "3.48/4.00"
+  },
+  "awards": [
+    {
+      "en": "Top 7, HUTECH My First Website Competition · 2024",
+      "vi": "Top 7 cuộc thi HUTECH My First Website · 2024"
+    },
+    {
+      "en": "B1 English Certificate · 2025",
+      "vi": "Chứng chỉ tiếng Anh B1 · 2025"
+    }
+  ]
+}
